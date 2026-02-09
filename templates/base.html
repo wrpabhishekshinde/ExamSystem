@@ -189,6 +189,66 @@
     <footer>
         <p>&copy; 2026 ExamPro Online Exam System</p>
     </footer>
+
+    <!-- Chatbot Widget -->
+    <style>
+        .chat-support-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .chat-support-btn:hover {
+            transform: scale(1.1);
+            background: #357abd;
+        }
+
+        .chat-support-btn i {
+            color: white;
+            font-size: 24px;
+        }
+
+        .chat-popup {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            display: none;
+            z-index: 9998;
+        }
+
+        .chat-popup.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+
+    <div class="chat-support-btn" onclick="toggleChat()">
+        <i class="fas fa-headset"></i>
+    </div>
+
+    <div class="chat-popup" id="chatPopup">
+        <iframe src="https://chat-bot-tdss.onrender.com/chat/config_20260209075447_3" width="400" height="500"
+            style="border:none; box-shadow: 0 0 10px rgba(0,0,0,0.2); border-radius: 10px;">
+        </iframe>
+    </div>
+
+    <script>
+        function toggleChat() {
+            var popup = document.getElementById('chatPopup');
+            popup.classList.toggle('active');
+        }
+    </script>
 </body>
 
 </html>
