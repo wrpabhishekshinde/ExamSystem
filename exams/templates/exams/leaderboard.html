@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Leaderboard - ExamPro{% endblock %}
+
+{% block content %}
+<div class="fade-in" style="max-width: 800px; margin: auto;">
+    <div class="card">
+        <h2 style="margin-bottom: 2rem; text-align: center;"><i class="fas fa-trophy" style="color: #f1c40f;"></i>
+            Global Leaderboard</h2>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; background: #f8f9fa;">
+                    <th style="padding: 1rem;">Rank</th>
+                    <th style="padding: 1rem;">Student</th>
+                    <th style="padding: 1rem;">Average Score</th>
+                    <th style="padding: 1rem;">Exams Taken</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in rankings %}
+                <tr
+                    style="border-bottom: 1px solid #eee; {% if forloop.counter == 1 %}background: rgba(241, 196, 15, 0.1);{% endif %}">
+                    <td style="padding: 1rem;">
+                        {% if forloop.counter == 1 %}
+                        <i class="fas fa-crown" style="color: #f1c40f;"></i> 1
+                        {% else %}
+                        {{ forloop.counter }}
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem;">{{ entry.user__username }}</td>
+                    <td style="padding: 1rem;"><strong>{{ entry.avg_score|floatformat:2 }}%</strong></td>
+                    <td style="padding: 1rem;">{{ entry.exams_taken }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 1rem; text-align: center;">No rankings available yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

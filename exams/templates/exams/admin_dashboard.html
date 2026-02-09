@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - ExamPro{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Admin Dashboard</h1>
+        <a href="{% url 'create_exam' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Exam</a>
+    </div>
+
+    <!-- Stats Overview -->
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+        <div class="card" style="text-align: center;">
+            <h3>Total Exams</h3>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">{{ exams.count }}</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <h3>Total Participations</h3>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">{{ results.count }}</p>
+        </div>
+    </div>
+
+    <!-- Active Exams Management -->
+    <div class="card">
+        <h3>Manage Exams</h3>
+        <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; background: #f8f9fa;">
+                    <th style="padding: 1rem;">Exam Title</th>
+                    <th style="padding: 1rem;">Duration</th>
+                    <th style="padding: 1rem;">Participations</th>
+                    <th style="padding: 1rem;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exam in exams %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem;">{{ exam.title }}</td>
+                    <td style="padding: 1rem;">{{ exam.duration_minutes }} mins</td>
+                    <td style="padding: 1rem;">{{ exam.participation_count }}</td>
+                    <td style="padding: 1rem;">
+                        <a href="{% url 'manage_questions' exam.id %}" class="btn"
+                            style="background: var(--secondary-color); color: white; padding: 0.5rem 1rem;">Manage
+                            Questions</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 1rem; text-align: center;">No exams created yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Participation -->
+    <div class="card" style="margin-top: 2rem;">
+        <h3>Recent Participations</h3>
+        <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; background: #f8f9fa;">
+                    <th style="padding: 1rem;">Student</th>
+                    <th style="padding: 1rem;">Exam</th>
+                    <th style="padding: 1rem;">Score</th>
+                    <th style="padding: 1rem;">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem;">{{ result.user.username }}</td>
+                    <td style="padding: 1rem;">{{ result.exam.title }}</td>
+                    <td style="padding: 1rem;">{{ result.percentage }}%</td>
+                    <td style="padding: 1rem;">{{ result.taken_at|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 1rem; text-align: center;">No participation data yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

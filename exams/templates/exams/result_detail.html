@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Result - {{ result.exam.title }}{% endblock %}
+
+{% block content %}
+<div class="fade-in" style="max-width: 800px; margin: auto;">
+    <div class="card" style="text-align: center;">
+        <h2 style="margin-bottom: 1rem;">Exam Results: {{ result.exam.title }}</h2>
+        <div class="{% if result.percentage >= result.exam.pass_percentage %}text-success{% else %}text-danger{% endif %}"
+            style="font-size: 3rem; font-weight: bold; margin: 2rem 0;">
+            {{ result.percentage }}%
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+            <div style="padding: 1rem; background: #eee; border-radius: 10px;">
+                <p style="color: #666;">Total Questions</p>
+                <strong>{{ result.total_questions }}</strong>
+            </div>
+            <div style="padding: 1rem; background: #eee; border-radius: 10px;">
+                <p style="color: #666;">Correct Answers</p>
+                <strong>{{ result.correct_answers }}</strong>
+            </div>
+            <div style="padding: 1rem; background: #eee; border-radius: 10px;">
+                <p style="color: #666;">Result Status</p>
+                <strong>
+                    {% if result.percentage >= result.exam.pass_percentage %}PASSED
+                    {% else %}FAILED{% endif %}</strong>
+
+            </div>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+        <button onclick="window.print()" class="btn"
+            style="background: var(--secondary-color); color: white; margin-left: 1rem;">Download Report Card
+            (Print)</button>
+    </div>
+
+    <!-- Detailed Analysis could go here -->
+</div>
+{% endblock %}

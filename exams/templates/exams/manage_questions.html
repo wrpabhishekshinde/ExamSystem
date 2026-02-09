@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Questions - {{ exam.title }}{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Manage Questions for: {{ exam.title }}</h1>
+        <a href="{% url 'admin_dashboard' %}" class="btn" style="background: var(--secondary-color); color: white;">Back
+            to Dashboard</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- Add New Question -->
+        <div class="card">
+            <h3>Add New Question</h3>
+            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Question Text</label>
+                    {{ q_form.text }}
+                </div>
+
+                <h4 style="margin: 1rem 0;">Options (Check the correct one)</h4>
+                {% for i in "1234" %}
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="radio" name="correct_option" value="{{ i }}" required style="width: auto;">
+                    <input type="text" name="option_{{ i }}" placeholder="Option {{ i }} text" class="form-group"
+                        style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;" required>
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Question</button>
+            </form>
+        </div>
+
+        <!-- Question List -->
+        <div class="card">
+            <h3>Current Questions ({{ questions.count }})</h3>
+            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+            <div style="max-height: 500px; overflow-y: auto;">
+                {% for question in questions %}
+                <div
+                    style="margin-bottom: 1rem; padding: 1rem; background: #fff; border-radius: 10px; border-left: 5px solid var(--primary-color); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <p><strong>{{ forloop.counter }}. {{ question.text }}</strong></p>
+                    <ul style="list-style: none; padding-left: 1rem; margin-top: 0.5rem;">
+                        {% for option in question.options.all %}
+                        <li style="{% if option.is_correct %}color: #27ae60; font-weight: bold;{% endif %}">
+                            {% if option.is_correct %}<i class="fas fa-check"></i> {% endif %} {{ option.text }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% empty %}
+                <p>No questions added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

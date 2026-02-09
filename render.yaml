@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: examsystem
+    runtime: python
+    buildCommand: ./build.sh
+    startCommand: gunicorn examsystem.wsgi
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: examsystem_db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
+      - key: DEBUG
+        value: "False"
+
+databases:
+  - name: examsystem_db
+    databaseName: examsystem
+    plan: free

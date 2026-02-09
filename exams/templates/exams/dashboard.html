@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - ExamPro{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <h1 style="margin-bottom: 2rem;">Welcome, {{ user.username }}!</h1>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- Upcoming Exams -->
+        <div class="card">
+            <h3><i class="fas fa-file-alt"></i> Available Exams</h3>
+            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+            {% for exam in exams %}
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                <div>
+                    <strong>{{ exam.title }}</strong>
+                    <p style="font-size: 0.9rem; color: #666;">{{ exam.duration_minutes }} mins | {{
+                        exam.questions.count }} Questions</p>
+                </div>
+                <a href="{% url 'take_exam' exam.id %}" class="btn btn-primary">Start</a>
+            </div>
+            {% empty %}
+            <p>No exams available at the moment.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Progress Visualization -->
+        <div class="card">
+            <h3><i class="fas fa-chart-line"></i> Your Progress</h3>
+            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+            <canvas id="progressChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Recent Results -->
+    <div class="card" style="margin-top: 2rem;">
+        <h3><i class="fas fa-history"></i> Recent Results</h3>
+        <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; background: #f8f9fa;">
+                    <th style="padding: 1rem;">Exam</th>
+                    <th style="padding: 1rem;">Score</th>
+                    <th style="padding: 1rem;">Date</th>
+                    <th style="padding: 1rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem;">{{ result.exam.title }}</td>
+                    <td style="padding: 1rem;">{{ result.percentage }}%</td>
+                    <td style="padding: 1rem;">{{ result.taken_at|date:"M d, Y" }}</td>
+                    <td style="padding: 1rem;"><a href="{% url 'result_detail' result.exam.id %}"
+                            style="color: var(--primary-color);">View Report</a></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 1rem; text-align: center;">You haven't taken any exams yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    const data = {{ progress_data| safe }};
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.map(item => item.exam__title),
+            datasets: [{
+                label: 'Score Percentage (%)',
+                data: data.map(item => item.percentage),
+                borderColor: '#4a90e2',
+                backgroundColor: 'rgba(74, 144, 226, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
