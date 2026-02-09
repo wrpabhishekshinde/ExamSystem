@@ -3,7 +3,7 @@ services:
     name: examsystem
     runtime: python
     buildCommand: ./build.sh
-    startCommand: gunicorn examsystem.wsgi
+    startCommand: gunicorn examsystem.wsgi:application
     envVars:
       - key: DATABASE_URL
         fromDatabase:
